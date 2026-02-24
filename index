@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditing Exam 1 — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --accent: #c84b31;
+    --gold: #d4a843;
+    --muted: #6b6557;
+    --rule: #c8b89a;
+    --highlight: #fff3cd;
+    --green: #2d6a4f;
+    --blue-dark: #16213e;
+    --card-bg: #faf7f2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--blue-dark);
+    color: white;
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(196,75,49,0.15);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(212,168,67,0.1);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  h1 span { color: var(--accent); }
+  .header-meta {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── EXAM SNAPSHOT BAR ── */
+  .snapshot {
+    background: var(--accent);
+    color: white;
+    padding: 0;
+  }
+  .snapshot-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .snap-item {
+    flex: 1;
+    min-width: 140px;
+    padding: 20px 24px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    text-align: center;
+  }
+  .snap-item:last-child { border-right: none; }
+  .snap-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .snap-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    font-weight: 500;
+  }
+
+  /* ── NAV TABS ── */
+  nav {
+    background: var(--ink);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 14px 22px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: rgba(255,255,255,0.45);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+  .tab:hover { color: rgba(255,255,255,0.8); }
+  .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── SECTION HEADERS ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .section-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ── FORMAT TABLE ── */
+  .format-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .format-card {
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    padding: 20px;
+    border-radius: 2px;
+  }
+  .format-card .type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .format-card .count {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .format-card .pts {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+  .format-card .desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* ── TOPICS GRID ── */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 600px) { .topics-grid { grid-template-columns: 1fr; } }
+  .topic-pill {
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    padding: 12px 16px;
+    border-radius: 2px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.15s;
+  }
+  .topic-pill:hover { background: #ede8df; }
+  .topic-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── CONCEPT CARDS ── */
+  .concept {
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--gold);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    border-radius: 0 2px 2px 0;
+  }
+  .concept.important { border-left-color: var(--accent); }
+  .concept.green { border-left-color: var(--green); }
+  .concept-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .concept p { font-size: 14px; margin-bottom: 8px; }
+  .concept p:last-child { margin-bottom: 0; }
+
+  /* ── PILL LIST ── */
+  ul.pill-list {
+    list-style: none;
+    margin-top: 10px;
+  }
+  ul.pill-list li {
+    font-size: 13.5px;
+    padding: 6px 0;
+    padding-left: 18px;
+    position: relative;
+    border-bottom: 1px dashed var(--rule);
+    line-height: 1.6;
+  }
+  ul.pill-list li:last-child { border-bottom: none; }
+  ul.pill-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ── ASSERTIONS TABLE ── */
+  .assertion-table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 13.5px; }
+  .assertion-table th {
+    background: var(--ink);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .assertion-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .assertion-table tr:nth-child(even) td { background: rgba(200,184,154,0.15); }
+  .assertion-table tr:hover td { background: #ede8df; }
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--ink);
+    color: white;
+  }
+  .badge.red { background: var(--accent); }
+  .badge.gold { background: var(--gold); color: var(--ink); }
+  .badge.green { background: var(--green); }
+
+  /* ── PROCEDURE CARDS (two-col) ── */
+  .proc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  @media (max-width: 600px) { .proc-grid { grid-template-columns: 1fr; } }
+  .proc-card {
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    padding: 16px;
+    border-radius: 2px;
+    font-size: 13px;
+  }
+  .proc-card .proc-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  /* ── MATCHING ANSWER KEYS ── */
+  .match-set { margin-bottom: 32px; }
+  .match-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+  }
+  .match-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13.5px;
+  }
+  .match-row:last-child { border-bottom: none; }
+  .match-desc {
+    flex: 3;
+    padding: 10px 16px 10px 0;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .match-ans {
+    flex: 1.2;
+    padding: 10px 0;
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* ── FLASH CARDS ── */
+  .flash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .flash-grid { grid-template-columns: 1fr; } }
+  .flash-card {
+    background: var(--ink);
+    color: white;
+    padding: 20px;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    min-height: 100px;
+    perspective: 600px;
+  }
+  .flash-inner {
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+    position: relative;
+  }
+  .flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+  .flash-front, .flash-back {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flash-back {
+    transform: rotateY(180deg);
+    position: absolute;
+    top: 0; left: 0; right: 0;
+  }
+  .flash-q {
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+  .flash-a {
+    font-size: 13px;
+    color: var(--gold);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .flash-hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    opacity: 0.4;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--highlight);
+    border: 1px solid #f0d080;
+    border-left: 4px solid var(--gold);
+    padding: 16px 20px;
+    border-radius: 0 2px 2px 0;
+    font-size: 13.5px;
+    margin: 20px 0;
+  }
+  .callout strong { color: var(--accent); }
+
+  /* ── FRAUD TRIANGLE VISUAL ── */
+  .triangle-visual {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  .triangle-side {
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    padding: 20px 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  .triangle-side .icon { font-size: 28px; margin-bottom: 8px; }
+  .triangle-side .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .triangle-side .def { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .triangle-side.diamond { border-top: 3px solid var(--gold); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-label">Spring 2026 · Exam Preparation</div>
+    <h1>Auditing<br><span>Exam 1</span> Study Guide</h1>
+    <div class="header-meta">Evidence · Assertions · Fraud · Sales Cycle · Cash · Receivables</div>
+  </div>
+</header>
+
+<!-- Snapshot bar -->
+<div class="snapshot">
+  <div class="snapshot-inner">
+    <div class="snap-item">
+      <span class="snap-num">40</span>
+      <span class="snap-label">Total Questions</span>
+    </div>
+    <div class="snap-item">
+      <span class="snap-num">36</span>
+      <span class="snap-label">Multiple Choice</span>
+    </div>
+    <div class="snap-item">
+      <span class="snap-num">3</span>
+      <span class="snap-label">Matching / Categ.</span>
+    </div>
+    <div class="snap-item">
+      <span class="snap-num">100</span>
+      <span class="snap-label">Points Total</span>
+    </div>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="tab active" data-tab="overview">Overview</div>
+    <div class="tab" data-tab="concepts">Key Concepts</div>
+    <div class="tab" data-tab="procedures">Procedures</div>
+    <div class="tab" data-tab="fraud">Fraud</div>
+    <div class="tab" data-tab="cycle">Sales Cycle</div>
+    <div class="tab" data-tab="answers">Answer Keys</div>
+    <div class="tab" data-tab="flash">Flash Cards</div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════ OVERVIEW ═══════════════════════════ -->
+<section class="section active" id="overview">
+  <div class="section-title">Exam Overview</div>
+  <div class="section-subtitle">What to expect and how it's weighted</div>
+
+  <div class="format-grid reveal">
+    <div class="format-card">
+      <div class="type">Question Type</div>
+      <div class="count">36</div>
+      <div class="pts">72 pts — 2 pts each</div>
+      <div class="desc">Multiple Choice<br>Four options, one best answer</div>
+    </div>
+    <div class="format-card">
+      <div class="type">Question Type</div>
+      <div class="count">2</div>
+      <div class="pts">18 pts combined</div>
+      <div class="desc">Matching Sets<br>Match procedures to terms or assertions</div>
+    </div>
+    <div class="format-card">
+      <div class="type">Question Type</div>
+      <div class="count">1</div>
+      <div class="pts">5 pts</div>
+      <div class="desc">Categorization<br>Drag items into correct assertion category</div>
+    </div>
+    <div class="format-card">
+      <div class="type">Question Type</div>
+      <div class="count">1</div>
+      <div class="pts">8 pts</div>
+      <div class="desc">Assertion Matching<br>Match warehouse procedures to ASB assertions</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:20px; margin-bottom:8px;">Topics Tested</div>
+  <div class="section-subtitle">All major content areas represented on the exam</div>
+
+  <div class="topics-grid reveal">
+    <div class="topic-pill"><span class="topic-dot"></span>Audit Evidence & Assurance Levels</div>
+    <div class="topic-pill"><span class="topic-dot"></span>Management Assertions</div>
+    <div class="topic-pill"><span class="topic-dot"></span>Role & Responsibility of the Auditor</div>
+    <div class="topic-pill"><span class="topic-dot"></span>Client Acceptance & Engagement</div>
+    <div class="topic-pill"><span class="topic-dot"></span>Audit Documentation Standards</div>
+    <div class="topic-pill"><span class="topic-dot"></span>Audit Planning & Risk</div>
+    <div class="topic-pill"><span class="topic-dot"></span>Fraud Triangle & Diamond</div>
+    <div class="topic-pill"><span class="topic-dot"></span>Types of Audit Procedures</div>
+    <div class="topic-pill"><span class="topic-dot"></span>Cash Receipts & Bank Reconciliation</div>
+    <div class="topic-pill"><span class="topic-dot"></span>Revenue / Sales Cycle Controls</div>
+    <div class="topic-pill"><span class="topic-dot"></span>Accounts Receivable Substantive Tests</div>
+    <div class="topic-pill"><span class="topic-dot"></span>Inventory Assertions</div>
+  </div>
+
+  <div class="callout reveal">
+    <strong>High-value tip:</strong> The matching and categorization questions together are worth <strong>31 points</strong>. Study the Answer Keys tab carefully — these are predictable and learnable.
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CONCEPTS ═══════════════════════════ -->
+<section class="section" id="concepts">
+  <div class="section-title">Key Concepts</div>
+  <div class="section-subtitle">Core knowledge areas with critical distinctions</div>
+
+  <div class="concept important reveal">
+    <div class="concept-title">Audit Evidence — Reliability Hierarchy</div>
+    <p><strong>Highest assurance:</strong> Evidence obtained from independent (external) sources.</p>
+    <p><strong>Least reliable:</strong> Prenumbered documents completed internally by client employees — internal origin with no independent verification.</p>
+    <p><strong>Sufficient evidence</strong> = enough quantity to support a reasonable opinion. <strong>Appropriate/competent evidence</strong> = relevant, objective, free from unknown bias.</p>
+  </div>
+
+  <div class="concept reveal">
+    <div class="concept-title">Management Assertions — The Full Set</div>
+    <p>Assertions are claims management implicitly makes in the financial statements. Auditors design procedures to test each one.</p>
+    <table class="assertion-table" style="margin-top:16px;">
+      <thead>
+        <tr>
+          <th>Assertion</th>
+          <th>What It Means</th>
+          <th>Direction of Testing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge">Completeness</span></td>
+          <td>All transactions that should be recorded ARE recorded</td>
+          <td>Unrecorded items → Financial Statements (forward)</td>
+        </tr>
+        <tr>
+          <td><span class="badge red">Occurrence</span></td>
+          <td>Recorded transactions actually happened</td>
+          <td>Financial Statements → Source Documents (backward/vouching)</td>
+        </tr>
+        <tr>
+          <td><span class="badge gold">Accuracy</span></td>
+          <td>Amounts are recorded at correct values</td>
+          <td>Recalculate; compare to invoices</td>
+        </tr>
+        <tr>
+          <td><span class="badge">Cut-off</span></td>
+          <td>Transactions recorded in the correct period</td>
+          <td>Compare receipt date to recording date</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">Rights &amp; Obligations</span></td>
+          <td>Entity owns or controls what it records</td>
+          <td>Review for consignment, liens, restrictions</td>
+        </tr>
+        <tr>
+          <td><span class="badge">Classification</span></td>
+          <td>Transactions are in proper accounts</td>
+          <td>Verify account coding</td>
+        </tr>
+        <tr>
+          <td><span class="badge">Valuation</span></td>
+          <td>Assets/liabilities at appropriate carrying amounts</td>
+          <td>Check for obsolescence, fair value adjustments</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout" style="margin-top:12px;">
+      <strong>Key rule for liabilities:</strong> Testing <em>completeness</em> means working from <em>potentially unrecorded items</em> toward the financial statements — not from the FS downward.
+    </div>
+  </div>
+
+  <div class="concept reveal">
+    <div class="concept-title">Audit Risk Concepts</div>
+    <ul class="pill-list">
+      <li><strong>Control Risk</strong> — probability that a material misstatement could NOT be prevented or detected by the entity's internal control policies and procedures</li>
+      <li><strong>Reasonable Assurance</strong> — the concept recognizing that a GAAS audit may fail to detect all material misstatements; absolute assurance is not achievable</li>
+      <li>Analytical procedures with no unusual results = reason to <em>reduce</em> tests of details for that objective</li>
+    </ul>
+  </div>
+
+  <div class="concept green reveal">
+    <div class="concept-title">Client Acceptance & Documentation</div>
+    <ul class="pill-list">
+      <li>Before accepting a new client, auditor <em>must</em> make inquiries of the predecessor auditor — <strong>after obtaining the prospective client's consent</strong></li>
+      <li>Most serious concern leading to refusal: <strong>management integrity is suspect</strong></li>
+      <li>Sufficient and appropriate documentation must include evidence that working papers have been <strong>reviewed</strong></li>
+      <li>Audit documentation is the property of the <strong>auditor</strong>, not the client</li>
+    </ul>
+  </div>
+
+  <div class="concept important reveal">
+    <div class="concept-title">Primary Role of the External Auditor</div>
+    <p><strong>Express an opinion on the fairness of a company's annual financial statements and footnotes.</strong></p>
+    <p>The auditor does not produce financial statements, is not primarily a business consultant, and the internal control report is secondary to the audit opinion.</p>
+  </div>
+
+  <div class="concept reveal">
+    <div class="concept-title">Cash & Bank Reconciliation — Key Facts</div>
+    <ul class="pill-list">
+      <li><strong>Proof of Cash</strong>: used to test the transactions process; NOT required by GAAS; most helpful when control risk is <em>high</em></li>
+      <li>Bank confirmation tests the <strong>bank's balance</strong> (not the book/GL balance)</li>
+      <li>The general ledger is examined to test the <strong>book balance</strong></li>
+      <li>Cutoff bank statement: used to reconcile and find unrecorded checks/deposits in transit</li>
+      <li><strong>Unrecorded check</strong> issued in the last week → discovered via the <em>cutoff bank statement reconciliation</em></li>
+      <li><strong>Lapping</strong>: employee steals cash from Customer A, covers by posting Customer B's payment to A's account → symptom: AR subsidiary ledger balances &lt; AR control account</li>
+      <li><strong>Joint Custody</strong>: two people open mail containing payments (also called separation of duties for mail)</li>
+    </ul>
+  </div>
+
+  <div class="concept reveal">
+    <div class="concept-title">Accounts Receivable — Key Points</div>
+    <ul class="pill-list">
+      <li><strong>Credit manager</strong> authorizes write-offs of uncollectible accounts</li>
+      <li>Control to prevent cash theft via write-off: write-offs must be approved by a responsible officer <em>after review of credit dept. recommendations and supporting evidence</em></li>
+      <li><strong>Vouching AR debits</strong> goes to: sales invoices with shipping documents</li>
+      <li><strong>Negative confirmations</strong>: unreturned ones rarely provide significant explicit evidence; effective when detection risk is high; not useful when understatements are suspected</li>
+      <li>Least valuable evidence for allowance: no reply to negative confirmations</li>
+      <li><strong>Tracing shipping docs to prenumbered invoices</strong> tests that shipments were properly invoiced</li>
+      <li>Unexplained decrease in gross profit/sales ratio may suggest: <em>unrecorded purchases</em></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PROCEDURES ═══════════════════════════ -->
+<section class="section" id="procedures">
+  <div class="section-title">Audit Procedures</div>
+  <div class="section-subtitle">Types, definitions, and the critical tracing vs. vouching distinction</div>
+
+  <div class="callout reveal">
+    <strong>The most tested distinction:</strong> Tracing goes <em>forward</em> (completeness). Vouching goes <em>backward</em> (occurrence/existence).
+  </div>
+
+  <div class="proc-grid reveal">
+    <div class="proc-card">
+      <div class="proc-name">Inquiry</div>
+      Interviewing or asking questions of management and employees. Provides the least persuasive evidence on its own — must be corroborated.
+    </div>
+    <div class="proc-card">
+      <div class="proc-name">Inspection of Records</div>
+      Examining documents or records, such as verifying sign-offs on a bank reconciliation or reviewing invoices.
+    </div>
+    <div class="proc-card">
+      <div class="proc-name">Observation</div>
+      Watching a process being performed — e.g., walking through a warehouse to look for obsolete inventory.
+    </div>
+    <div class="proc-card">
+      <div class="proc-name">Confirmation</div>
+      Direct correspondence with independent third parties. Provides <strong>compelling existence evidence</strong>. Examples: bank confirmations, AR confirmations.
+    </div>
+    <div class="proc-card">
+      <div class="proc-name">Reperformance</div>
+      Auditor independently re-executes a control or procedure the client performed — e.g., re-agreeing a bank reconciliation.
+    </div>
+    <div class="proc-card">
+      <div class="proc-name">Analytical Procedures</div>
+      Evaluating ratios and trends. No unusual results → reason to reduce tests of details. Example: gross profit to sales ratio analysis.
+    </div>
+    <div class="proc-card" style="border-top: 3px solid var(--accent);">
+      <div class="proc-name" style="color: var(--accent);">↗ Tracing (Forward)</div>
+      Source documents → Financial Statements. Tests <strong>completeness</strong>. Example: tracing daily cash reports to the cash receipts journal.
+    </div>
+    <div class="proc-card" style="border-top: 3px solid var(--green);">
+      <div class="proc-name" style="color: var(--green);">↙ Vouching (Backward)</div>
+      Financial Statements → Source Documents. Tests <strong>occurrence/existence</strong>. Example: vouching recorded cash receipts to bank deposits.
+    </div>
+  </div>
+
+  <div class="concept reveal" style="margin-top:32px;">
+    <div class="concept-title">Substantive Procedures vs. Tests of Controls</div>
+    <table class="assertion-table">
+      <thead>
+        <tr><th>Type</th><th>Purpose</th><th>Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tests of Controls</strong></td>
+          <td>Evaluate whether internal controls are operating effectively</td>
+          <td>Inquiry + inspection of sign-offs on bank rec; reperformance of reconciliation</td>
+        </tr>
+        <tr>
+          <td><strong>Substantive Procedures</strong></td>
+          <td>Detect material misstatements in account balances and transactions</td>
+          <td>Confirmation of AR, vouching invoices, analytical procedures on GP ratio</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FRAUD ═══════════════════════════ -->
+<section class="section" id="fraud">
+  <div class="section-title">Fraud</div>
+  <div class="section-subtitle">Triangle, Diamond, indicators, and cash misappropriation</div>
+
+  <div class="triangle-visual reveal">
+    <div class="triangle-side">
+      <div class="icon">⚡</div>
+      <div class="name">Motive / Pressure</div>
+      <div class="def">What pressures a person into committing fraud. Financial need, job pressure, lifestyle.</div>
+    </div>
+    <div class="triangle-side">
+      <div class="icon">🚪</div>
+      <div class="name">Opportunity</div>
+      <div class="def">A situation — usually weak internal controls — that allows someone with motive to carry out fraud.</div>
+    </div>
+    <div class="triangle-side">
+      <div class="icon">🧠</div>
+      <div class="name">Rationalization</div>
+      <div class="def">The person's justification. "I'll pay it back." Describes someone who does not adhere to the ethical code.</div>
+    </div>
+    <div class="triangle-side diamond">
+      <div class="icon">💎</div>
+      <div class="name">Capability <span style="font-size:10px; color:var(--gold)">DIAMOND ONLY</span></div>
+      <div class="def">The person's actual ability to execute the fraud. Added in the Fraud Diamond theory.</div>
+    </div>
+  </div>
+
+  <div class="callout reveal">
+    Fraud is most common when <strong>all three (or four) factors exist together</strong>. <strong>Lack of training</strong> is NOT one of the Fraud Triangle elements — a common exam trap.
+  </div>
+
+  <div class="concept important reveal">
+    <div class="concept-title">Management Policies That Increase Fraud Risk</div>
+    <p>The policy most likely to increase fraud probability: <strong>measuring performance and awarding bonuses based on short-term operating results.</strong></p>
+    <p>This creates intense pressure on employees to manipulate results to hit targets and earn bonuses.</p>
+  </div>
+
+  <div class="concept reveal">
+    <div class="concept-title">When Auditors Find Indications of Misappropriation</div>
+    <p>Auditors should do all of the following:</p>
+    <ul class="pill-list">
+      <li>Investigate fully to determine the total amount of the misappropriation</li>
+      <li>Determine which accounts are affected and the extent of over/understatement</li>
+      <li>Determine the methods by which the misappropriation was carried out</li>
+      <li>Identify likely responsible persons and obtain evidence of other fraud indications in their work</li>
+    </ul>
+  </div>
+
+  <div class="concept green reveal">
+    <div class="concept-title">Cash Theft Indicators — Lapping</div>
+    <ul class="pill-list">
+      <li>Employee intercepts cash receipts from Customer A</li>
+      <li>Later posts Customer B's payment to Customer A's account to cover the shortage</li>
+      <li>Key symptom: <strong>AR subsidiary ledger &lt; AR control account</strong></li>
+      <li>Total cash receipts will be <em>less than</em> credit sales for the month</li>
+      <li>Proof of Cash can help detect this when control risk is high</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SALES CYCLE ═══════════════════════════ -->
+<section class="section" id="cycle">
+  <div class="section-title">Sales Cycle & Revenue</div>
+  <div class="section-subtitle">Documents, controls, SEC recognition criteria, and AR write-offs</div>
+
+  <div class="concept important reveal">
+    <div class="concept-title">SEC Revenue Recognition — What's Required</div>
+    <p>The SEC requires <em>all</em> of the following — <strong>except cash collection</strong>:</p>
+    <ul class="pill-list">
+      <li>Persuasive evidence of an arrangement exists</li>
+      <li>Delivery has occurred or services have been rendered</li>
+      <li>The seller's price to the buyer is fixed or determinable</li>
+    </ul>
+    <div class="callout" style="margin-top:12px;">
+      <strong>Cash collection is NOT required</strong> — revenue can be recognized on account (credit sale). This is a frequent exam trap.
+    </div>
+  </div>
+
+  <div class="concept reveal">
+    <div class="concept-title">Sales Cycle Documents — In Order</div>
+    <table class="assertion-table">
+      <thead>
+        <tr><th>Document</th><th>Purpose</th><th>Key Audit Note</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Customer Order</strong></td>
+          <td>Initiates the sales process</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>Sales Invoice</strong></td>
+          <td><strong>Generates the recording of a sale</strong></td>
+          <td>The trigger for journalizing revenue</td>
+        </tr>
+        <tr>
+          <td><strong>Shipping Document</strong></td>
+          <td>Evidences goods left the entity</td>
+          <td>Tracing to invoices tests that shipments were properly billed</td>
+        </tr>
+        <tr>
+          <td><strong>Remittance Advice</strong></td>
+          <td>Accompanies customer payment</td>
+          <td>Used in cash receipts recording</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="concept reveal">
+    <div class="concept-title">Prenumbering — Best Reason</div>
+    <p>The primary purpose of prenumbering sales orders, shipping documents, and invoices is to <strong>enable personnel to check the numerical sequence for missing documents and unrecorded transactions.</strong></p>
+    <ul class="pill-list">
+      <li>Scanning for gaps in sequence → tests <em>completeness</em></li>
+      <li>This is what allows the auditor to find unrecorded sales</li>
+    </ul>
+  </div>
+
+  <div class="concept green reveal">
+    <div class="concept-title">Control Activities for Sales — By Assertion</div>
+    <table class="assertion-table">
+      <thead>
+        <tr><th>Control Activity</th><th>Assertion Tested</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Recorded sales in journal supported by invoices</td>
+          <td><span class="badge red">Occurrence</span></td>
+        </tr>
+        <tr>
+          <td>Invoice quantities compared to shipment and customer order quantities</td>
+          <td><span class="badge gold">Accuracy</span></td>
+        </tr>
+        <tr>
+          <td>Invoices and shipping documents are prenumbered; numerical sequence checked</td>
+          <td><span class="badge">Completeness</span></td>
+        </tr>
+        <tr>
+          <td>Sales recorded in proper account</td>
+          <td><span class="badge">Classification</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="concept important reveal">
+    <div class="concept-title">AR Write-Offs & the Cash Concealment Risk</div>
+    <ul class="pill-list">
+      <li><strong>Credit manager</strong> is the person who generally authorizes write-offs of uncollectible accounts</li>
+      <li>Best control to prevent concealing a cash shortage via improper write-off: <em>write-offs must be approved by a responsible officer after review of credit dept. recommendations and supporting evidence</em></li>
+      <li>Write-offs should NOT be approved by the cashier — the cashier has a conflict of interest (they would benefit from covering a theft)</li>
+    </ul>
+  </div>
+
+  <div class="concept reveal">
+    <div class="concept-title">Analytical Procedures — Gross Profit Ratio</div>
+    <p>An unexplained <strong>decrease in the gross profit to sales ratio</strong> may suggest:</p>
+    <ul class="pill-list">
+      <li><strong>Unrecorded purchases</strong> — cost of goods sold is overstated because purchases were recorded but not included in ending inventory properly</li>
+      <li>Could also suggest unrecorded sales (but unrecorded purchases is the primary answer)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ANSWER KEYS ═══════════════════════════ -->
+<section class="section" id="answers">
+  <div class="section-title">Matching & Categorization Answer Keys</div>
+  <div class="section-subtitle">Complete answers for all matching, categorization, and assertion questions</div>
+
+  <!-- Cash Receipts Matching -->
+  <div class="match-set reveal">
+    <div class="match-title">Cash Receipts — Control Objectives (8 pts)</div>
+    <div class="match-row">
+      <div class="match-desc">Compared the date of receipt to the recording date</div>
+      <div class="match-ans">CUT-OFF</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Traced daily cash reports to the cash receipts journal</div>
+      <div class="match-ans">COMPLETENESS</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Vouched recorded cash receipts to deposits in the bank statement</div>
+      <div class="match-ans">EXISTENCE</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Recalculated the cash listed on the daily deposit</div>
+      <div class="match-ans">ACCURACY</div>
+    </div>
+  </div>
+
+  <!-- Sales Assertions Categorization -->
+  <div class="match-set reveal">
+    <div class="match-title">Sales &amp; Receivables — Assertion Categories (5 pts)</div>
+    <div class="match-row">
+      <div class="match-desc">Perform arithmetic recalculation of a sample of recorded sales invoices</div>
+      <div class="match-ans">ACCURACY</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">For a sample of recorded sales, determine whether credit was approved</div>
+      <div class="match-ans">OCCURRENCE</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Scan sales invoices for missing numbers in sequence</div>
+      <div class="match-ans">COMPLETENESS</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Trace a sample of credit memos to postings in customers' accounts</div>
+      <div class="match-ans">ACCURACY</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Select a sample of customer accounts and vouch debits to sales invoices</div>
+      <div class="match-ans">OCCURRENCE</div>
+    </div>
+  </div>
+
+  <!-- Audit Terms Matching -->
+  <div class="match-set reveal">
+    <div class="match-title">Audit Terms — Definitions Matching (10 pts)</div>
+    <div class="match-row">
+      <div class="match-desc">Proceeding forward through the accounting system from evidence to financial statements</div>
+      <div class="match-ans">TRACING</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Audit of details of transactions and balances</div>
+      <div class="match-ans">SUBSTANTIVE PROCEDURES</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Audit procedure that provides compelling evidence of existence</div>
+      <div class="match-ans">CONFIRMATION</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Direct correspondence with independent parties</div>
+      <div class="match-ans">CONFIRMATION</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">A list of audit procedures</div>
+      <div class="match-ans">AUDIT PLAN</div>
+    </div>
+  </div>
+
+  <!-- Inventory Assertions -->
+  <div class="match-set reveal">
+    <div class="match-title">Inventory — ASB Assertions Matching (8 pts)</div>
+    <div class="match-row">
+      <div class="match-desc">Walked through the warehouse looking for obsolete inventory</div>
+      <div class="match-ans">VALUATION</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Compared supplier invoices to the cost of inventory in the accounts</div>
+      <div class="match-ans">ACCURACY</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Reviewed purchase orders to determine if any inventory was on consignment</div>
+      <div class="match-ans">RIGHTS &amp; OBLIGATIONS</div>
+    </div>
+    <div class="match-row">
+      <div class="match-desc">Selected items from inventory and reviewed records to ensure they were included</div>
+      <div class="match-ans">COMPLETENESS</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FLASH CARDS ═══════════════════════════ -->
+<section class="section" id="flash">
+  <div class="section-title">Flash Cards</div>
+  <div class="section-subtitle">Click each card to reveal the answer</div>
+
+  <div class="flash-grid">
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">What type of evidence provides the HIGHEST level of assurance in an attestation engagement?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">Evidence obtained from independent (external) sources.</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">What is the direction of testing for the COMPLETENESS assertion?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">From potentially unrecorded items → to the financial statements (forward = tracing).</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">What are the THREE elements of the Fraud Triangle?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">Motive/Pressure · Opportunity · Rationalization</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">What is the FOURTH element added in the Fraud Diamond?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">Capability — the person's actual ability to execute the fraud.</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">Tracing vs. Vouching — which tests OCCURRENCE?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">Vouching (backward — FS → source docs) tests occurrence/existence. Tracing tests completeness.</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">What document GENERATES the recording of a sale?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">The Sales Invoice.</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">When does SEC require revenue to be recognized? Is cash collection required?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">No — cash is NOT required. Requires: (1) persuasive evidence of arrangement, (2) delivery/services rendered, (3) fixed/determinable price.</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">What is "lapping" and how do you detect it?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">Employee steals cash and covers by posting later receipts. Detected via Proof of Cash; symptom: AR subsidiary < AR control account.</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">What is CONTROL RISK?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">The probability that a material misstatement could NOT be prevented or detected by the entity's internal control policies and procedures.</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">Who authorizes the write-off of an uncollectible account receivable?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">The Credit Manager.</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">A Proof of Cash is most helpful when control risk is high or low?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">HIGH — it's used to test the transactions process when controls over cash are weak.</div>
+        </div>
+      </div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-inner">
+        <div class="flash-front">
+          <div class="flash-hint">tap to reveal</div>
+          <div class="flash-q">Before accepting a new client, what must the auditor do?</div>
+        </div>
+        <div class="flash-back">
+          <div class="flash-hint">answer</div>
+          <div class="flash-a">Make inquiries of the predecessor auditor — after obtaining the prospective client's consent.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Auditing Exam 1 Study Guide · Spring 2026 · Good luck!
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      triggerReveal();
+    });
+  });
+
+  // Scroll reveal
+  function triggerReveal() {
+    setTimeout(() => {
+      const els = document.querySelectorAll('.section.active .reveal');
+      els.forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 80);
+      });
+    }, 50);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  triggerReveal();
+</script>
+</body>
+</html>
